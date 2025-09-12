@@ -1,5 +1,6 @@
 package com.han.webfluxcoroutine.controller
 
+import com.han.bone.util.logging.log
 import com.han.webfluxcoroutine.model.Article
 import com.han.webfluxcoroutine.service.ArticleService
 import com.han.webfluxcoroutine.service.ReqCreate
@@ -21,11 +22,13 @@ class ArticleController(
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     suspend fun create(@RequestBody req: ReqCreate): Article {
+        log.info { "Creating article" }
         return service.create(req)
     }
 
     @GetMapping("/{id}")
     suspend fun get(@PathVariable id: Long): Article {
+        log.info { "Getting article" }
         return service.get(id)
     }
 

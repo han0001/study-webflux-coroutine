@@ -1,5 +1,9 @@
 server:
   port: 8082
+  error:
+    include-exception: on
+    include-message: always
+    include-stacktrace: always
 
 spring:
   application:
@@ -20,6 +24,9 @@ logging:
       mariadb:
         r2dbc:
           client: debug
+  pattern:
+    console: "%d{HH:mm:ss.SSS}|%highlight(%-5level)|%X{txid:-}|%green(%t)|%logger|%blue(%F:%L)|%msg%n"
+
 ---
 
 spring:

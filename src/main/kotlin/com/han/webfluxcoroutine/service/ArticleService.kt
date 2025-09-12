@@ -4,6 +4,7 @@ import com.han.webfluxcoroutine.model.Article
 import com.han.webfluxcoroutine.repository.ArticleRepository
 import kotlinx.coroutines.flow.toList
 import org.springframework.stereotype.Service
+import kotlin.math.log
 
 @Service
 class ArticleService(

@@ -20,6 +20,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-aop")
     implementation("org.springframework.boot:spring-boot-starter-data-r2dbc")
     implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
@@ -38,6 +39,14 @@ dependencies {
     implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")
     runtimeOnly("io.netty:netty-resolver-dns-native-macos:4.1.104.Final:osx-aarch_64")
 
+    // suspend내 mono 호출 시 mdc 바뀌는 현상 해결 필요
+    implementation("io.micrometer:context-propagation:1.0.5")
+
+    // coroutine logging
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:1.7.3")
+
+    // log
+    implementation("io.github.oshai:kotlin-logging-jvm:5.1.1")
 
     // kotest
     testImplementation("io.kotest:kotest-runner-junit5:5.6.1")
